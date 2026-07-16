@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>GymTrack - Mis Rutinas</title>
+    <link rel="stylesheet" href="rutinas.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+</head>
+<body class="overflow-x-hidden text-on-surface bg-[#0F172A]">
+    <!-- SideNavBar Anchor -->
+   <aside class="bg-surface-container h-screen w-64 fixed left-0 top-0 shadow-xl flex flex-col py-lg px-md hidden md:flex z-50">
+    <div class="mb-xl px-sm">
+        <h1 class="text-headline-md font-headline-md text-primary tracking-tight">GymTrack</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Elite Performance</p>
+    </div>
+    
+    <nav class="flex-1 space-y-sm">
+        <!-- Dashboard -->
+        <a href="../Index.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-body-md">Dashboard</span>
+        </a>
+        <!-- Rutinas -->
+        <a href="rutinas.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">fitness_center</span>
+            <span class="font-body-md">Rutinas</span>
+        </a>
+        <!-- Progreso -->
+        <a href="../progreso/progreso.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">monitoring</span>
+            <span class="font-body-md">Progreso</span>
+        </a>
+        <!-- Configuración (Añadido) -->
+        <a href="../configuraciones/configuraciones.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-body-md">Configuración</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto p-md flex items-center gap-md bg-surface-container-high rounded-xl">
+        <img class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBJRIOJVlgJbp_c_vZM9cWau82CVf_K8CFyZeNV1Q9m6qNcMR5Za9eCsV5N6GTocZsem1AfgjsrQUUCuQftdNfXr_3yir91FO790mYvu4qNMyOjupimpc-4cpu1BMaDZV6bw6v5UwO0lVftM5v9Ub5i_gjqmgQJrMwlkPUMXFemK6LA_N32IlseQE8EFp8f2odtAqP4wjc4KrE_73Vb_JTABGMupJHC5bntRcnG6b61QMJtY5FdDw4WhAfJBnL6jheBrV3o0mZLA" alt="Perfil">
+        <div class="overflow-hidden">
+            <p class="font-label-md text-on-surface truncate">Alex Guerrero</p>
+            <p class="font-label-sm text-on-surface-variant truncate">Nivel Pro</p>
+        </div>
+    </div>
+</aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        <!-- TopAppBar -->
+        <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-surface shadow-sm z-40 flex justify-between items-center px-lg">
+            <div class="flex items-center gap-md">
+                <span class="font-headline-sm text-headline-sm text-on-surface">Rutinas de Entrenamiento</span>
+            </div>
+            <div class="flex items-center gap-md">
+                <button class="p-sm text-on-surface-variant hover:text-primary transition-colors active:opacity-80">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="p-sm text-on-surface-variant hover:text-primary transition-colors active:opacity-80">
+                    <span class="material-symbols-outlined">account_circle</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Canvas -->
+        <div class="pt-24 px-xl pb-xl max-w-container-max mx-auto">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md">
+                <div>
+                    <h2 class="font-display-lg text-display-lg text-on-surface">Mis Rutinas</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Gestiona tus planes de entrenamiento semanales.</p>
+                </div>
+                <button id="btn-top-add" class="flex items-center gap-sm bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-bold hover:brightness-110 active:scale-[0.98] transition-all">
+                    <span class="material-symbols-outlined">add</span>
+                    <span class="font-label-md text-label-md">+ Nueva Rutina</span>
+                </button>
+            </div>
+
+            <!-- Contenedor Dinámico para las Rutinas (CRUD) -->
+            <div id="routines-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+                <!-- Las tarjetas se insertarán aquí con JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Form (Oculto por defecto) -->
+    <div id="routine-modal" class="hidden fixed inset-0 bg-[#0e150e]/80 backdrop-blur-sm z-[100] flex items-center justify-center px-4">
+        <div class="bg-[#1E293B] w-full max-w-md p-6 rounded-xl border border-[#334155] shadow-2xl">
+            <h3 id="modal-title" class="text-headline-md text-primary mb-4 font-bold">Nueva Rutina</h3>
+            <form id="routine-form" class="flex flex-col gap-4">
+                <input type="hidden" id="routine-id">
+                
+                <div>
+                    <label class="text-label-sm text-on-surface-variant">Nombre de la Rutina</label>
+                    <input type="text" id="routine-name" placeholder="Ej: Push Day" required class="w-full mt-1 bg-[#0F172A] border border-[#334155] rounded-lg p-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                </div>
+                
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="text-label-sm text-on-surface-variant">Enfoque / Tag</label>
+                        <input type="text" id="routine-tag" placeholder="Ej: Hipertrofia" required class="w-full mt-1 bg-[#0F172A] border border-[#334155] rounded-lg p-2 text-on-surface focus:border-primary outline-none">
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-label-sm text-on-surface-variant">N° Ejercicios</label>
+                        <input type="number" id="routine-exercises" min="1" required class="w-full mt-1 bg-[#0F172A] border border-[#334155] rounded-lg p-2 text-on-surface focus:border-primary outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-label-sm text-on-surface-variant mb-2 block">Color e Icono</label>
+                    <select id="routine-theme" class="w-full bg-[#0F172A] border border-[#334155] rounded-lg p-2 text-on-surface focus:border-primary outline-none">
+                        <option value="primary|bolt">Verde (Bolt)</option>
+                        <option value="secondary|reorder">Azul (Reorder)</option>
+                        <option value="tertiary|layers">Rojo (Layers)</option>
+                        <option value="primary|fitness_center">Verde (Pesas)</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-4">
+                    <button type="button" id="btn-close-modal" class="px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-primary-container text-on-primary-container rounded-lg font-bold hover:brightness-110 transition-all">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="rutinas.js"></script>
+</body>
+</html>

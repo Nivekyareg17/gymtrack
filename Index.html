@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>GymTrack - Panel de Control</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="main.js"></script>
+</head>
+<body class="overflow-x-hidden bg-surface text-on-surface">
+    <!-- SideNavBar -->
+  <aside class="bg-surface-container h-screen w-64 fixed left-0 top-0 shadow-xl flex flex-col py-lg px-md hidden md:flex z-50">
+    <div class="mb-xl px-sm">
+        <h1 class="text-headline-md font-headline-md text-primary tracking-tight">GymTrack</h1>
+        <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Elite Performance</p>
+    </div>
+    
+    <nav class="flex-1 space-y-sm">
+        <!-- Dashboard -->
+        <a href="Index.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-body-md">Dashboard</span>
+        </a>
+        <!-- Rutinas -->
+        <a href="rutinas/rutinas.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">fitness_center</span>
+            <span class="font-body-md">Rutinas</span>
+        </a>
+        <!-- Progreso -->
+        <a href="progreso/progreso.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">monitoring</span>
+            <span class="font-body-md">Progreso</span>
+        </a>
+        <!-- Configuración (Añadido) -->
+        <a href="configuraciones/configuraciones.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-body-md">Configuración</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto p-md flex items-center gap-md bg-surface-container-high rounded-xl">
+        <img class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBJRIOJVlgJbp_c_vZM9cWau82CVf_K8CFyZeNV1Q9m6qNcMR5Za9eCsV5N6GTocZsem1AfgjsrQUUCuQftdNfXr_3yir91FO790mYvu4qNMyOjupimpc-4cpu1BMaDZV6bw6v5UwO0lVftM5v9Ub5i_gjqmgQJrMwlkPUMXFemK6LA_N32IlseQE8EFp8f2odtAqP4wjc4KrE_73Vb_JTABGMupJHC5bntRcnG6b61QMJtY5FdDw4WhAfJBnL6jheBrV3o0mZLA" alt="Perfil">
+        <div class="overflow-hidden">
+            <p class="font-label-md text-on-surface truncate">Alex Guerrero</p>
+            <p class="font-label-sm text-on-surface-variant truncate">Nivel Pro</p>
+        </div>
+    </div>
+</aside>
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] h-16 bg-surface shadow-sm z-40 flex justify-between items-center px-lg">
+        <div class="flex items-center gap-md md:hidden">
+            <span class="material-symbols-outlined text-primary">menu</span>
+            <span class="text-headline-md font-headline-md text-primary">GymTrack</span>
+        </div>
+        <h2 class="hidden md:block font-headline-sm text-on-background">Panel de Control</h2>
+        <div class="flex items-center gap-lg">
+            <button class="relative hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                <span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+            </button>
+            <button class="hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-md md:px-xl ml-0 md:ml-64 min-h-screen">
+        <div class="max-w-container-max mx-auto">
+            <h1 class="md:hidden font-display-lg-mobile text-on-background mb-lg">Panel de Control</h1>
+            
+            <!-- Resumen (Omitido para acortar, es el mismo de tu código) -->
+            <!-- ... -->
+
+            <!-- CRUD Section: Últimos Entrenamientos -->
+            <section class="mt-8">
+                <div class="flex justify-between items-end mb-md">
+                    <h2 class="font-headline-md text-on-background">Últimos Entrenamientos</h2>
+                    <span class="text-primary font-label-md text-label-md cursor-pointer hover:underline" id="btn-clear-all">Borrar Historial</span>
+                </div>
+                
+                <!-- Contenedor Dinámico para el CRUD -->
+                <div id="workout-list" class="space-y-sm">
+                    <!-- Los entrenamientos se renderizarán aquí desde JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Botón FAB (Para Crear nuevo registro) -->
+    <button id="btn-add-workout" class="fixed bottom-lg right-lg w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+        <span class="material-symbols-outlined text-[32px]">add</span>
+    </button>
+
+    <!-- Modal CRUD (Oculto por defecto) -->
+    <div id="crud-modal" class="hidden fixed inset-0 bg-[#0e150e]/80 backdrop-blur-sm z-[100] flex items-center justify-center px-4">
+        <div class="bg-surface-container-high w-full max-w-md p-6 rounded-xl border border-outline-variant shadow-2xl">
+            <h3 id="modal-title" class="text-headline-md text-primary mb-4">Agregar Entrenamiento</h3>
+            <form id="crud-form" class="flex flex-col gap-4">
+                <input type="hidden" id="workout-id">
+                <div>
+                    <label class="text-label-sm text-on-surface-variant">Nombre de la Rutina</label>
+                    <input type="text" id="workout-name" required class="w-full mt-1 bg-surface-container border border-outline-variant rounded-lg p-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="text-label-sm text-on-surface-variant">Duración (min)</label>
+                        <input type="number" id="workout-duration" required class="w-full mt-1 bg-surface-container border border-outline-variant rounded-lg p-2 text-on-surface focus:border-primary outline-none">
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-label-sm text-on-surface-variant">Calorías</label>
+                        <input type="number" id="workout-calories" required class="w-full mt-1 bg-surface-container border border-outline-variant rounded-lg p-2 text-on-surface focus:border-primary outline-none">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 mt-4">
+                    <button type="button" id="btn-close-modal" class="px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-on-primary rounded-lg font-bold hover:brightness-110 transition-all">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
