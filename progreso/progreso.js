@@ -1,6 +1,8 @@
 // ==========================================
 // 1. CONFIGURACIÓN DE TAILWIND CSS
 // ==========================================
+import { getAll, migrateLegacyData } from '../db.js';
+
 tailwind.config = {
     darkMode: "class",
     theme: {
@@ -64,13 +66,14 @@ tailwind.config = {
 // ==========================================
 // 2. LÓGICA DE DATOS Y ANIMACIONES (UI)
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
     // 1. CARGAR HISTORIAL DINÁMICO
     const historyContainer = document.getElementById('history-container');
     
     // Obtenemos los entrenamientos creados en el Dashboard (Index)
-    let savedWorkouts = JSON.parse(localStorage.getItem('gymtrack_workouts'));
+    await migrateLegacyData();
+    let savedWorkouts = await getAll('workouts');
 
     // Si no hay datos almacenados, inyectamos unos de ejemplo
     if (!savedWorkouts || savedWorkouts.length === 0) {

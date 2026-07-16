@@ -4,14 +4,16 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>GymTrack - Mis Rutinas</title>
+    <link rel="stylesheet" href="../app.css">
     <link rel="stylesheet" href="rutinas.css">
+    <script src="../tailwind-config.js"></script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 </head>
 <body class="overflow-x-hidden text-on-surface bg-[#0F172A]">
     <!-- SideNavBar Anchor -->
-   <aside class="bg-surface-container h-screen w-64 fixed left-0 top-0 shadow-xl flex flex-col py-lg px-md hidden md:flex z-50">
+   <aside class="app-sidebar h-screen w-64 fixed left-0 top-0 flex flex-col py-lg px-md hidden md:flex z-50">
     <div class="mb-xl px-sm">
         <h1 class="text-headline-md font-headline-md text-primary tracking-tight">GymTrack</h1>
         <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Elite Performance</p>
@@ -24,7 +26,7 @@
             <span class="font-body-md">Dashboard</span>
         </a>
         <!-- Rutinas -->
-        <a href="rutinas.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+        <a href="rutinas.html" aria-current="page" class="app-nav-link is-active flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium transition-colors duration-200">
             <span class="material-symbols-outlined">fitness_center</span>
             <span class="font-body-md">Rutinas</span>
         </a>
@@ -50,9 +52,9 @@
 </aside>
 
     <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen">
+    <main class="app-main ml-64 min-h-screen">
         <!-- TopAppBar -->
-        <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-surface shadow-sm z-40 flex justify-between items-center px-lg">
+        <header class="app-header fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 flex justify-between items-center px-lg">
             <div class="flex items-center gap-md">
                 <span class="font-headline-sm text-headline-sm text-on-surface">Rutinas de Entrenamiento</span>
             </div>
@@ -74,7 +76,7 @@
                     <h2 class="font-display-lg text-display-lg text-on-surface">Mis Rutinas</h2>
                     <p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Gestiona tus planes de entrenamiento semanales.</p>
                 </div>
-                <button id="btn-top-add" class="flex items-center gap-sm bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-bold hover:brightness-110 active:scale-[0.98] transition-all">
+                <button id="btn-top-add" class="primary-button flex items-center gap-sm bg-primary text-on-primary px-lg py-md rounded-xl font-bold active:scale-[0.98] transition-all">
                     <span class="material-symbols-outlined">add</span>
                     <span class="font-label-md text-label-md">+ Nueva Rutina</span>
                 </button>
@@ -89,7 +91,7 @@
 
     <!-- Modal Form (Oculto por defecto) -->
     <div id="routine-modal" class="hidden fixed inset-0 bg-[#0e150e]/80 backdrop-blur-sm z-[100] flex items-center justify-center px-4">
-        <div class="bg-[#1E293B] w-full max-w-md p-6 rounded-xl border border-[#334155] shadow-2xl">
+        <div class="modal-panel bg-[#1E293B] w-full max-w-md p-6 rounded-xl border border-[#334155] shadow-2xl">
             <h3 id="modal-title" class="text-headline-md text-primary mb-4 font-bold">Nueva Rutina</h3>
             <form id="routine-form" class="flex flex-col gap-4">
                 <input type="hidden" id="routine-id">
@@ -128,6 +130,6 @@
         </div>
     </div>
 
-    <script src="rutinas.js"></script>
+    <script type="module" src="rutinas.js"></script>
 </body>
 </html>

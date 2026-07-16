@@ -4,15 +4,17 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>GymTrack - Rutina: Push Day</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="../app.css">
     <link rel="stylesheet" href="ejercicios.css">
+    <script src="../tailwind-config.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 </head>
 <body class="text-on-surface bg-[#0F172A] overflow-x-hidden min-h-screen">
     
     <!-- SideNavBar -->
-    <aside class="bg-surface-container h-screen w-64 fixed left-0 top-0 shadow-xl flex flex-col py-lg px-md hidden md:flex z-50">
+    <aside class="app-sidebar h-screen w-64 fixed left-0 top-0 flex flex-col py-lg px-md hidden md:flex z-50">
     <div class="mb-xl px-sm">
         <h1 class="text-headline-md font-headline-md text-primary tracking-tight">GymTrack</h1>
         <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Elite Performance</p>
@@ -25,7 +27,7 @@
             <span class="font-body-md">Dashboard</span>
         </a>
         <!-- Rutinas -->
-        <a href="../rutinas/rutinas.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+        <a href="../rutinas/rutinas.html" aria-current="page" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
             <span class="material-symbols-outlined">fitness_center</span>
             <span class="font-body-md">Rutinas</span>
         </a>
@@ -50,9 +52,9 @@
     </div>
 </aside>
     <!-- Main Content Area -->
-    <main class="ml-64 min-h-screen">
+    <main class="app-main ml-64 min-h-screen">
         <!-- TopAppBar -->
-        <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface shadow-sm z-40 flex justify-between items-center px-lg">
+        <header class="app-header fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 flex justify-between items-center px-lg">
             <div class="flex items-center gap-sm">
                 <span class="material-symbols-outlined text-primary">fitness_center</span>
                 <h2 class="font-headline-sm text-headline-sm text-primary">Rutinas</h2>
@@ -83,7 +85,7 @@
                     </p>
                 </div>
                 <div>
-                    <button id="btn-add-exercise" class="flex items-center gap-sm bg-primary text-on-primary font-bold py-md px-lg rounded-xl transition-soft hover:brightness-110 active:scale-[0.98] shadow-lg shadow-primary/20">
+                    <button id="btn-add-exercise" class="primary-button flex items-center gap-sm bg-primary text-on-primary font-bold py-md px-lg rounded-xl transition-soft active:scale-[0.98] shadow-lg shadow-primary/20">
                         <span class="material-symbols-outlined">add_circle</span>
                         <span class="font-label-md">Agregar ejercicio</span>
                     </button>
@@ -92,21 +94,21 @@
 
             <!-- Dashboard Stats Summary -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
-                <div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/30 flex flex-col gap-sm">
+                <div class="surface-card metric-card p-lg rounded-xl flex flex-col gap-sm">
                     <span class="text-on-surface-variant font-label-sm">Tiempo estimado</span>
                     <div class="flex items-baseline gap-xs">
                         <span class="text-headline-md font-headline-md text-primary">75</span>
                         <span class="text-on-surface-variant font-body-md">min</span>
                     </div>
                 </div>
-                <div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/30 flex flex-col gap-sm">
+                <div class="surface-card metric-card p-lg rounded-xl flex flex-col gap-sm">
                     <span class="text-on-surface-variant font-label-sm">Volumen total</span>
                     <div class="flex items-baseline gap-xs">
                         <span id="total-volume" class="text-headline-md font-headline-md text-primary">0</span>
                         <span class="text-on-surface-variant font-body-md">kg</span>
                     </div>
                 </div>
-                <div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/30 flex flex-col gap-sm">
+                <div class="surface-card metric-card p-lg rounded-xl flex flex-col gap-sm">
                     <span class="text-on-surface-variant font-label-sm">Dificultad</span>
                     <div class="flex items-center gap-sm">
                         <div class="h-2 flex-1 bg-surface-variant rounded-full overflow-hidden">
@@ -118,7 +120,7 @@
             </div>
 
             <!-- Exercises Table Container -->
-            <div class="bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden shadow-2xl">
+            <div class="surface-card rounded-xl overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -173,7 +175,7 @@
 
     <!-- Modal Form (Oculto por defecto) -->
     <div id="exercise-modal" class="hidden fixed inset-0 bg-[#0e150e]/80 backdrop-blur-sm z-[100] flex items-center justify-center px-4">
-        <div class="bg-[#1a221a] w-full max-w-md p-6 rounded-xl border border-outline-variant/30 shadow-2xl">
+        <div class="modal-panel bg-[#1a221a] w-full max-w-md p-6 rounded-xl border border-outline-variant/30 shadow-2xl">
             <h3 id="modal-title" class="text-headline-md text-primary mb-4 font-bold">Agregar Ejercicio</h3>
             <form id="exercise-form" class="flex flex-col gap-4">
                 <input type="hidden" id="exercise-id">
@@ -212,6 +214,6 @@
         </div>
     </div>
 
-    <script src="ejercicios.js"></script>
+    <script type="module" src="ejercicios.js"></script>
 </body>
 </html>

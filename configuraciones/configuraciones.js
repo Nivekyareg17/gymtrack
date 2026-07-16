@@ -1,6 +1,8 @@
 // ==========================================
 // 1. CONFIGURACIÓN DE TAILWIND CSS
 // ==========================================
+import { clear, get, migrateLegacyData, save } from '../db.js';
+
 tailwind.config = {
     darkMode: "class",
     theme: {
@@ -33,7 +35,7 @@ tailwind.config = {
 // ==========================================
 // 2. LÓGICA DE CONFIGURACIÓN Y PERFIL
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Referencias UI Preferencias ---
     const btnKg = document.getElementById('btn-unit-kg');
@@ -71,11 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarProfileImg = document.getElementById('sidebar-profile-img');
 
     // --- ESTADO BASE ---
-    let settings = JSON.parse(localStorage.getItem('gymtrack_settings')) || {
+    await migrateLegacyData();
+    let settings = await get('settings', 'current') || {
         unit: 'kg', restTime: '90s', sound: true, public: false, darkMode: true, fontSize: '2'
     };
 
-    let userProfile = JSON.parse(localStorage.getItem('gymtrack_profile')) || {
+    let userProfile = await get('profile', 'current') || {
         name: 'Alex Rivera', 
         email: 'alex.rivera_performance@gymtrack.com', 
         title: 'Pro Member',
@@ -86,12 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let tempImgBase64 = null; // Variable temporal para la nueva foto
 
     // --- FUNCIONES DE GUARDADO Y ACTUALIZACIÓN ---
-    function saveSettings() {
+    async function saveSettings() {
         localStorage.setItem('gymtrack_settings', JSON.stringify(settings));
+        await save('settings', { ...settings, id: 'current' });
     }
 
-    function saveProfile() {
+    async function saveProfile() {
         localStorage.setItem('gymtrack_profile', JSON.stringify(userProfile));
+        await save('profile', { ...userProfile, id: 'current' });
     }
 
     function applyProfileToUI() {
@@ -213,9 +218,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Cerrar sesión
-    btnLogout.addEventListener('click', () => {
+    btnLogout.addEventListener('click', async () => {
         if (confirm('¿Cerrar sesión? Esto reiniciará la configuración visual.')) {
             localStorage.clear();
+            await Promise.all(['workouts', 'routines', 'exercises', 'settings', 'profile'].map(clear));
             window.location.reload();
         }
     });

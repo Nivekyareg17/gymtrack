@@ -1,6 +1,8 @@
 // ==========================================
 // 1. CONFIGURACIÓN DE TAILWIND CSS
 // ==========================================
+import { getAll, migrateLegacyData, replaceAll } from '../db.js';
+
 tailwind.config = {
     darkMode: "class",
     theme: {
@@ -66,7 +68,7 @@ tailwind.config = {
 // ==========================================
 // 2. LÓGICA CRUD PARA RUTINAS
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     
     // Variables de UI
     const grid = document.getElementById('routines-grid');
@@ -91,14 +93,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     // Cargar datos (READ)
-    let routines = JSON.parse(localStorage.getItem('gymtrack_routines'));
-    if (!routines) {
+    await migrateLegacyData();
+    let routines = await getAll('routines');
+    if (!routines.length) {
         routines = initialData;
         saveToLocalStorage();
     }
 
-    function saveToLocalStorage() {
+    async function saveToLocalStorage() {
         localStorage.setItem('gymtrack_routines', JSON.stringify(routines));
+        await replaceAll('routines', routines);
     }
 
     // Renderizar Cuadrícula
@@ -166,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // CREATE & UPDATE (Guardar)
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
         
         const id = inputId.value;
@@ -192,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
             routines.push(newRoutine); 
         }
 
-        saveToLocalStorage();
+        await saveToLocalStorage();
         renderRoutines();
         closeModal();
     });
@@ -213,11 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // DELETE (Eliminar)
-    function handleDelete(e) {
+    async function handleDelete(e) {
         const id = e.currentTarget.getAttribute('data-id');
         if(confirm('¿Estás seguro de que deseas eliminar esta rutina de forma permanente?')) {
             routines = routines.filter(r => r.id !== id);
-            saveToLocalStorage();
+            await saveToLocalStorage();
             renderRoutines();
         }
     }

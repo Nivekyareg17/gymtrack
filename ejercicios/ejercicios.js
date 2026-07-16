@@ -1,6 +1,8 @@
 // ==========================================
 // 1. CONFIGURACIÓN DE TAILWIND CSS
 // ==========================================
+import { getAll, migrateLegacyData, replaceAll } from '../db.js';
+
 tailwind.config = {
     darkMode: "class",
     theme: {
@@ -64,7 +66,7 @@ tailwind.config = {
 // ==========================================
 // 2. LÓGICA CRUD PARA EJERCICIOS
 // ==========================================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     
     // UI Elements
     const tbody = document.getElementById('exercises-list');
@@ -92,14 +94,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     // Cargar datos
-    let exercises = JSON.parse(localStorage.getItem('gymtrack_exercises_push'));
-    if (!exercises) {
+    await migrateLegacyData();
+    let exercises = await getAll('exercises');
+    if (!exercises.length) {
         exercises = initialData;
         saveToLocalStorage();
     }
 
-    function saveToLocalStorage() {
+    async function saveToLocalStorage() {
         localStorage.setItem('gymtrack_exercises_push', JSON.stringify(exercises));
+        await replaceAll('exercises', exercises);
     }
 
     // Calcular volumen total (Ignorando 'BW' o letras, sumando solo números reales)
@@ -185,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // CREATE & UPDATE (Guardar Formulario)
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
         
         const id = inputId.value;
@@ -210,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }); 
         }
 
-        saveToLocalStorage();
+        await saveToLocalStorage();
         renderExercises();
         closeModal();
     });
@@ -232,11 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // DELETE (Borrar registro)
-    function handleDelete(e) {
+    async function handleDelete(e) {
         const id = e.currentTarget.getAttribute('data-id');
         if(confirm('¿Seguro que deseas eliminar este ejercicio de la rutina?')) {
             exercises = exercises.filter(e => e.id !== id);
-            saveToLocalStorage();
+            await saveToLocalStorage();
             renderExercises();
         }
     }

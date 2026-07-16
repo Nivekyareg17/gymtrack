@@ -4,14 +4,16 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>GymTrack - Configuración</title>
+    <link rel="stylesheet" href="../app.css">
     <link rel="stylesheet" href="configuraciones.css">
+    <script src="../tailwind-config.js"></script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 </head>
-<body id="app-body" class="bg-surface text-on-surface transition-all duration-300">
+<body id="app-body" class="bg-surface text-on-surface transition-all duration-300 overflow-x-hidden">
     <!-- SideNavBar -->
-   <aside class="bg-surface-container h-screen w-64 fixed left-0 top-0 shadow-xl flex flex-col py-lg px-md hidden md:flex z-50">
+   <aside class="app-sidebar h-screen w-64 fixed left-0 top-0 flex flex-col py-lg px-md hidden md:flex z-50">
     <div class="mb-xl px-sm">
         <h1 class="text-headline-md font-headline-md text-primary tracking-tight">GymTrack</h1>
         <p class="font-body-md text-body-md text-on-surface-variant opacity-70">Elite Performance</p>
@@ -34,7 +36,7 @@
             <span class="font-body-md">Progreso</span>
         </a>
         <!-- Configuración (Añadido) -->
-        <a href="../configuraciones/configuraciones.html" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
+        <a href="../configuraciones/configuraciones.html" aria-current="page" class="flex items-center gap-md p-md rounded-lg text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200">
             <span class="material-symbols-outlined">settings</span>
             <span class="font-body-md">Configuración</span>
         </a>
@@ -50,7 +52,7 @@
 </aside>
 
     <!-- TopAppBar -->
-    <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-surface shadow-sm z-40">
+    <header class="app-header fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40">
         <div class="flex justify-between items-center px-lg w-full h-full">
             <h2 class="text-headline-sm font-headline-sm text-primary">Configuración</h2>
             <div class="flex items-center gap-lg">
@@ -65,7 +67,11 @@
     </header>
 
     <!-- Main Canvas -->
-    <main class="ml-64 pt-24 pb-xl px-lg max-w-screen-xl mx-auto">
+    <main class="app-main ml-64 pt-24 pb-xl px-lg max-w-screen-xl mx-auto">
+        <section class="surface-card rounded-2xl p-lg mb-xl flex flex-col gap-sm md:flex-row md:items-center md:justify-between">
+            <div><p class="text-label-sm text-primary">ESPACIO PERSONAL</p><h1 class="mt-xs text-headline-md text-on-surface">Ajusta GymTrack a tu ritmo.</h1><p class="mt-xs text-on-surface-variant">Gestiona tu perfil, preferencias y experiencia de entrenamiento.</p></div>
+            <span class="material-symbols-outlined text-primary text-5xl">tune</span>
+        </section>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
             
             <!-- Profile Section -->
@@ -286,6 +292,6 @@
         </div>
     </div>
 
-    <script src="configuraciones.js"></script>
+    <script type="module" src="configuraciones.js"></script>
 </body>
 </html>
